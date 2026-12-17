@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<title>Jurnal Harian</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0a0e13">
+<style>
+:root{--bg:#0a0e13;--cd:#111821;--tx:#e9edf2;--mu:#8793a1;--ac:#d4a853;--a2:#221d12;--gd:#d4a853;--g2:#141b24;--rd:#e5675b;--bd:#212b38;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(900px 420px at 85% -80px,#1c2a3a 0,transparent 70%),var(--bg);background-attachment:fixed;color:var(--tx);font:15px/1.5 Inter,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;letter-spacing:.1px}
+header{padding:calc(env(safe-area-inset-top,0px) + 22px) 22px 8px;max-width:600px;margin:0 auto}
+header h1{margin:4px 0 2px;font-size:25px;font-weight:700;letter-spacing:-.4px}
+.lb{font-size:11px;letter-spacing:2.2px;color:var(--ac);font-weight:600}
+.sm{font-size:12px;color:var(--mu)}
+main{max-width:600px;margin:0 auto;padding:10px 14px calc(104px + env(safe-area-inset-bottom,0px))}
+h2{font-size:11px;letter-spacing:1.8px;text-transform:uppercase;color:var(--mu);margin:0 0 8px;font-weight:600}
+.cd{background:linear-gradient(160deg,#141c26,#0f151d);border:1px solid var(--bd);border-radius:18px;padding:15px;margin-bottom:12px;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.q{border-left:2px solid var(--ac);padding:4px 0 4px 12px;margin:2px 4px 14px;color:#b9c2cd;font-size:14px;font-style:italic}
+input,select,textarea{width:100%;padding:11px 12px;border:1px solid var(--bd);border-radius:12px;background:#0b1118;color:var(--tx);font:inherit}
+input:focus,select:focus,textarea:focus{outline:1px solid var(--ac);border-color:var(--ac)}
+textarea{min-height:100px}
+button{background:var(--ac);color:#10131a;border:0;border-radius:12px;padding:10px 15px;font-size:14px;font-weight:600;cursor:pointer}
+button.g{background:transparent;color:var(--ac);border:1px solid var(--bd)}
+.r{display:flex;gap:8px;align-items:center}.r>input,.r>select{flex:1}
+.ck{display:flex;align-items:center;gap:12px;padding:11px 2px;border-bottom:1px solid var(--bd);cursor:pointer}
+.ck:last-child{border:0}
+.ck i{width:22px;height:22px;border:1.5px solid #3a4756;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;font-style:normal;color:#10131a;font-size:13px;font-weight:700}
+.ck.on i{background:var(--ac);border-color:var(--ac)}.ck.on i:after{content:"✓"}
+.ck.on span{color:var(--mu);text-decoration:line-through}
+.ck .x{margin-left:auto;background:none;border:0;color:var(--mu);padding:0 6px;font-size:18px}
+.pb{height:6px;background:var(--bd);border-radius:5px;overflow:hidden;margin:8px 0}.pb i{display:block;height:100%;background:var(--ac)}
+.nv{position:fixed;left:12px;right:12px;bottom:calc(10px + env(safe-area-inset-bottom,0px));max-width:576px;margin:0 auto;display:flex;background:rgba(17,24,33,.82);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid var(--bd);border-radius:24px;padding:5px;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.x2{background:none;color:var(--mu);border:0;font-size:20px;padding:0 6px}
+.nv button{flex:1;background:none;color:var(--mu);border-radius:18px;padding:8px 2px;font-size:10.5px;font-weight:500;letter-spacing:.4px}
+.nv button b{display:block;font-size:18px;font-weight:400;line-height:1.3}
+.nv button.on{color:var(--ac);background:var(--a2)}
+.dn{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.dn div{text-align:center}.dn b{font-size:15px}
+.big{font-size:28px;font-weight:700;color:var(--ac);letter-spacing:-.5px}
+.bd{display:inline-block;font-size:10px;letter-spacing:1px;text-transform:uppercase;background:var(--a2);color:var(--ac);border-radius:8px;padding:2px 8px;margin-right:6px}
+.ch{display:flex;align-items:flex-end;gap:8px;height:100px}
+.ch div{flex:1;text-align:center;font-size:11px;color:var(--mu)}
+.ch i{display:block;background:linear-gradient(var(--ac),#8a6a24);border-radius:6px 6px 2px 2px;min-height:3px;margin-bottom:4px}
+.md button{background:#0b1118;border:1px solid var(--bd);font-size:20px;padding:6px 10px}.md button.on{border-color:var(--ac);background:var(--a2)}
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}.g2 .cd{margin:0;text-align:center}
+.hero{display:flex;align-items:center;gap:16px}
+.hl{font-size:17px;font-weight:600;margin:2px 0}
+.ring{width:88px;height:88px;border-radius:50%;background:conic-gradient(var(--ac) calc(var(--p)*1%),var(--bd) 0);display:grid;place-items:center;position:relative;flex:none}
+.ring:before{content:"";position:absolute;inset:7px;background:#0f151d;border-radius:50%}
+.ring b{position:relative;font-size:24px}.ring small{font-size:11px;color:var(--mu);font-weight:400}
+</style>
+</head>
+<body>
+<header><div class="lb">JURNAL HARIAN</div><h1>Bismillah, mulai hari ini.</h1><div class="sm" id="hd"></div></header>
+<main id="v"></main>
+<div class="nv" id="nv"></div>
+<script>
+var S={days:{},todos:[],hopes:[],notes:[]},tab="hari",D=today(),N={mood:"🙂",type:"Unek-unek"};
+try{var rw=localStorage.getItem("jhi1");if(rw)S=JSON.parse(rw)}catch(e){}
+S.dreams=S.dreams||[];
+var WJ=["Subuh","Dzuhur","Ashar","Maghrib","Isya"],SN=["Tahajud","Dhuha","Rawatib","Dzikir pagi","Dzikir petang","Sedekah","Puasa sunnah"];
+var QT=["Sesungguhnya bersama kesulitan ada kemudahan. (QS. Al-Insyirah: 5)","Jika kamu bersyukur, Allah akan menambah nikmat-Nya. (QS. Ibrahim: 7)","Amalan yang paling dicintai Allah adalah yang rutin walau sedikit. (HR. Bukhari dan Muslim)","Ingatlah, hanya dengan mengingat Allah hati menjadi tenteram. (QS. Ar-Ra'd: 28)","Allah tidak membebani seseorang melainkan sesuai kemampuannya. (QS. Al-Baqarah: 286)","Mintalah pertolongan dengan sabar dan shalat. (QS. Al-Baqarah: 153)","Berdoalah kepada-Ku, niscaya Aku kabulkan. (QS. Ghafir: 60)"];
+var CAT=["Akhirat","Keluarga","Studi","Karier","Keuangan","Pribadi"],MD=["😊","🙂","😐","😔","😢"];
+function $(i){return document.getElementById(i)}
+function sv(){try{localStorage.setItem("jhi1",JSON.stringify(S))}catch(e){}}
+function p2(n){return n<10?"0"+n:""+n}
+function fmt(d){return d.getFullYear()+"-"+p2(d.getMonth()+1)+"-"+p2(d.getDate())}
+function today(){return fmt(new Date())}
+function dt(s){return new Date(s+"T12:00:00")}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function uid(){return Date.now()+""+Math.floor(Math.random()*1000)}
+function day(d){return S.days[d]||(S.days[d]={})}
+function hij(d){try{return new Intl.DateTimeFormat("id-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"}).format(dt(d))}catch(e){return ""}}
+function gr(d){return dt(d).toLocaleDateString("id-ID",{weekday:"long",day:"numeric",month:"long",year:"numeric"})}
+function sh(n){var x=dt(D);x.setDate(x.getDate()+n);D=fmt(x);draw()}
+function score(d){var x=S.days[d]||{},n=0;WJ.concat(SN).forEach(function(k){if(x[k])n++});if(x.tl>0)n++;return Math.round(n/13*100)}
+function wajibFull(d){var x=S.days[d]||{};return WJ.every(function(k){return x[k]})}
+function go(t){tab=t;draw()}
+function tg(k){var x=day(D);x[k]=x[k]?0:1;sv();draw()}
+function tl(n){var x=day(D);x.tl=Math.max(0,(x.tl||0)+n);sv();draw()}
+function row(k){var x=S.days[D]||{};return '<div class="ck'+(x[k]?" on":"")+'" onclick="tg(\''+k+'\')"><i></i><span>'+k+'</span></div>'}
+function vHari(){
+var x=S.days[D]||{},sc=score(D),td=S.todos.filter(function(t){return t.d==D}),dn=td.filter(function(t){return t.done}).length;
+var q=QT[Math.floor(dt(D)/864e5)%QT.length];
+return '<div class="dn"><button class="g" onclick="sh(-1)">‹</button><div><b>'+gr(D)+'</b><br><span class="sm">'+hij(D)+'</span></div><button class="g" onclick="sh(1)">›</button></div>'+
+'<div class="q">'+q+'</div>'+
+'<div class="cd hero"><div class="ring" style="--p:'+sc+'"><b>'+sc+'<small>%</small></b></div><div><div class="lb">SKOR IBADAH</div><div class="hl">'+(sc>=80?"Konsisten, pertahankan.":sc>=40?"Terus lanjutkan.":"Mulai dari yang kecil.")+'</div><div class="sm">Kegiatan '+dn+'/'+td.length+' selesai</div></div></div>'+
+'<div class="cd"><h2>Sholat wajib</h2>'+WJ.map(row).join("")+'</div>'+
+'<div class="cd"><h2>Amalan sunnah</h2>'+SN.map(row).join("")+'</div>'+
+'<div class="cd"><h2>Tilawah Al-Quran</h2><div class="r"><button class="g" onclick="tl(-1)">−</button><b style="flex:1;text-align:center;font-size:20px">'+(x.tl||0)+' <span class="sm">halaman</span></b><button onclick="tl(1)">+</button></div></div>'}
+function addTodo(){var t=$("ti").value.trim();if(!t)return;S.todos.push({id:uid(),t:t,d:D,done:0});sv();draw()}
+function tdTg(id){S.todos.forEach(function(t){if(t.id==id)t.done=t.done?0:1});sv();draw()}
+function tdDel(id){S.todos=S.todos.filter(function(t){return t.id!=id});sv();draw()}
+function carry(){var x=dt(D);x.setDate(x.getDate()+1);var n=fmt(x);S.todos.forEach(function(t){if(t.d==D&&!t.done)t.d=n});sv();draw()}
+function vKeg(){var L=S.todos.filter(function(t){return t.d==D});
+return '<div class="dn"><button class="g" onclick="sh(-1)">‹</button><div><b>'+gr(D)+'</b></div><button class="g" onclick="sh(1)">›</button></div>'+
+'<div class="cd"><div class="r"><input id="ti" placeholder="Kegiatan hari ini"><button onclick="addTodo()">+</button></div></div>'+
+'<div class="cd"><h2>Daftar kegiatan</h2>'+(L.length?L.map(function(t){return '<div class="ck'+(t.done?" on":"")+'" onclick="tdTg(\''+t.id+'\')"><i></i><span>'+esc(t.t)+'</span><button class="x" onclick="event.stopPropagation();tdDel(\''+t.id+'\')">×</button></div>'}).join(""):'<span class="sm">Belum ada kegiatan. Niatkan dulu, lalu tulis.</span>')+
+(L.some(function(t){return !t.done})?'<div style="margin-top:10px"><button class="g" onclick="carry()">Pindahkan yang belum selesai ke besok</button></div>':'')+'</div>'}
+function addHope(){var t=$("hi").value.trim();if(!t)return;S.hopes.push({id:uid(),t:t,c:$("hc").value,done:0});sv();draw()}
+function hpTg(id){S.hopes.forEach(function(h){if(h.id==id)h.done=h.done?0:1});sv();draw()}
+function hpDel(id){S.hopes=S.hopes.filter(function(h){return h.id!=id});sv();draw()}
+function vHarap(){var d=S.hopes.filter(function(h){return h.done}).length;
+return '<div class="cd"><h2>Harapan dan doa</h2><div class="r"><input id="hi" placeholder="Apa yang kamu harapkan?"></div><div class="r" style="margin-top:8px"><select id="hc">'+CAT.map(function(c){return '<option>'+c+'</option>'}).join("")+'</select><button onclick="addHope()">Tambah</button></div></div>'+
+'<div class="cd"><h2>Daftar harapan</h2><div class="sm">'+d+' dari '+S.hopes.length+' terwujud. Ikhtiar dan tawakal.</div>'+
+(S.hopes.length?S.hopes.map(function(h){return '<div class="ck'+(h.done?" on":"")+'" onclick="hpTg(\''+h.id+'\')"><i></i><span><span class="bd">'+esc(h.c)+'</span>'+esc(h.t)+'</span><button class="x" onclick="event.stopPropagation();hpDel(\''+h.id+'\')">×</button></div>'}).join(""):'<p class="sm">Belum ada. Tulis satu harapan dan titipkan kepada Allah.</p>')+'</div>'}
+function setM(m){N.mood=m;var t=$("nt");N.draft=t?t.value:"";draw()}
+function setTy(t){N.type=t;N.draft=$("nt").value;draw()}
+function addNote(){var t=$("nt").value.trim();if(!t)return;S.notes.push({id:uid(),d:D,mood:N.mood,ty:N.type,t:t});N.draft="";sv();draw()}
+function nDel(id){S.notes=S.notes.filter(function(n){return n.id!=id});sv();draw()}
+function vCur(){
+return '<div class="cd"><h2>Tulis di sini</h2><div class="r" style="margin-bottom:8px"><select onchange="setTy(this.value)"><option'+(N.type=="Unek-unek"?" selected":"")+'>Unek-unek</option><option'+(N.type=="Syukur"?" selected":"")+'>Syukur</option><option'+(N.type=="Muhasabah"?" selected":"")+'>Muhasabah</option></select></div>'+
+'<div class="md r" style="margin-bottom:8px">'+MD.map(function(m){return '<button class="'+(N.mood==m?"on":"")+'" onclick="setM(\''+m+'\')">'+m+'</button>'}).join("")+'</div>'+
+'<textarea id="nt" placeholder="Ceritakan perasaanmu. Allah Maha Mendengar.">'+esc(N.draft||"")+'</textarea><div style="margin-top:8px"><button onclick="addNote()">Simpan</button></div><p class="sm">Tersimpan hanya di HP ini.</p></div>'+
+S.notes.slice().reverse().map(function(n){return '<div class="cd"><div class="sm">'+n.mood+' <span class="bd">'+esc(n.ty)+'</span>'+gr(n.d)+' <button class="x" style="float:right;background:none;color:var(--mu);padding:0 6px" onclick="nDel(\''+n.id+'\')">×</button></div><div style="white-space:pre-wrap;margin-top:6px">'+esc(n.t)+'</div></div>'}).join("")}
+function vProg(){
+var ch="",st=0,i,d,x,ks=["Min","Sen","Sel","Rab","Kam","Jum","Sab"],t=today(),sum=0;
+for(i=6;i>=0;i--){x=dt(t);x.setDate(x.getDate()-i);d=fmt(x);var s=score(d);sum+=s;ch+='<div><i style="height:'+s*0.8+'px"></i>'+ks[x.getDay()]+'</div>'}
+x=dt(t);if(!wajibFull(t))x.setDate(x.getDate()-1);
+while(wajibFull(fmt(x))){st++;x.setDate(x.getDate()-1)}
+var wk=dt(t);wk.setDate(wk.getDate()-6);var wf=fmt(wk),tw=S.todos.filter(function(a){return a.d>=wf&&a.d<=t}),twd=tw.filter(function(a){return a.done}).length;
+var mo=t.slice(0,7),pg=0;Object.keys(S.days).forEach(function(k){if(k.slice(0,7)==mo)pg+=S.days[k].tl||0});
+var hd=S.hopes.filter(function(h){return h.done}).length,dok=S.dreams.filter(function(d){return d.ok}).length,sdn=0,stt=0;S.dreams.forEach(function(d){stt+=d.s.length;sdn+=d.s.filter(function(x){return x.done}).length});
+return '<div class="cd"><h2>Ibadah 7 hari terakhir</h2><div class="ch">'+ch+'</div><div class="sm">Rata-rata '+Math.round(sum/7)+'%</div></div>'+
+'<div class="g2"><div class="cd"><div class="big">'+st+'</div><div class="sm">hari berturut sholat 5 waktu lengkap</div></div><div class="cd"><div class="big">'+pg+'</div><div class="sm">halaman tilawah bulan ini</div></div>'+
+'<div class="cd"><div class="big">'+twd+'/'+tw.length+'</div><div class="sm">kegiatan selesai 7 hari ini</div></div><div class="cd"><div class="big">'+hd+'/'+S.hopes.length+'</div><div class="sm">harapan terwujud</div></div><div class="cd"><div class="big">'+dok+'/'+S.dreams.length+'</div><div class="sm">impian tercapai</div></div><div class="cd"><div class="big">'+sdn+'/'+stt+'</div><div class="sm">langkah impian selesai</div></div></div>'+
+'<div class="cd" style="margin-top:11px"><h2>Cadangan data</h2><p class="sm">Salin teks ini dan simpan di tempat aman. Untuk memulihkan, tempel lalu tekan Pulihkan.</p><textarea id="bk"></textarea><div class="r" style="margin-top:8px"><button class="g" onclick="$(\'bk\').value=JSON.stringify(S)">Buat cadangan</button><button onclick="rest()">Pulihkan</button></div></div>'}
+function rest(){try{var o=JSON.parse($("bk").value);if(o&&o.days&&o.todos){S=o;S.dreams=S.dreams||[];sv();draw()}}catch(e){$("bk").value="Format tidak valid"}}
+
+function addDream(){var t=$("di").value.trim();if(!t)return;S.dreams.push({id:uid(),t:t,c:$("dc").value,y:+$("dy").value||0,w:$("dw").value.trim(),s:[],ok:0});sv();draw()}
+function drOk(id){S.dreams.forEach(function(d){if(d.id==id)d.ok=d.ok?0:1});sv();draw()}
+function drDel(id){S.dreams=S.dreams.filter(function(d){return d.id!=id});sv();draw()}
+function stAdd(id){var t=$("st"+id).value.trim();if(!t)return;S.dreams.forEach(function(d){if(d.id==id)d.s.push({id:uid(),t:t,done:0})});sv();draw()}
+function stTg(id,sid){S.dreams.forEach(function(d){if(d.id==id)d.s.forEach(function(x){if(x.id==sid)x.done=x.done?0:1})});sv();draw()}
+function stDel(id,sid){S.dreams.forEach(function(d){if(d.id==id)d.s=d.s.filter(function(x){return x.id!=sid})});sv();draw()}
+function drPc(d){if(d.ok)return 100;if(!d.s.length)return 0;return Math.round(d.s.filter(function(x){return x.done}).length/d.s.length*100)}
+function vImp(){var Y=new Date().getFullYear();
+var f='<div class="cd"><h2>Impian baru</h2><input id="di" placeholder="Impian besarmu"><div class="r" style="margin-top:8px"><select id="dc">'+["Ibadah","Keluarga","Karier","Finansial","Studi","Petualangan","Pribadi"].map(function(c){return '<option>'+c+'</option>'}).join("")+'</select><input id="dy" type="number" placeholder="Target tahun" value="'+(Y+1)+'" style="max-width:120px"></div><textarea id="dw" style="min-height:64px;margin-top:8px" placeholder="Kenapa impian ini penting buatmu?"></textarea><div style="margin-top:8px"><button onclick="addDream()">Simpan impian</button></div></div>';
+return f+(S.dreams.length?S.dreams.map(function(d){var pc=drPc(d),dn=d.s.filter(function(x){return x.done}).length,lf=d.y?(d.y-Y>0?(d.y-Y)+" tahun lagi":d.y==Y?"tahun ini":"sudah lewat"):"";
+return '<div class="cd"><div class="r"><b style="flex:1;font-size:16px">'+(d.ok?"✓ ":"")+esc(d.t)+'</b><button class="x2" onclick="drDel(\''+d.id+'\')">×</button></div>'+
+'<div style="margin:6px 0"><span class="bd">'+esc(d.c)+'</span>'+(d.y?'<span class="sm">'+d.y+' · '+lf+'</span>':'')+'</div>'+
+(d.w?'<div class="q" style="margin:6px 0 10px">'+esc(d.w)+'</div>':'')+
+'<div class="pb"><i style="width:'+pc+'%"></i></div><div class="sm">'+pc+'% · '+dn+'/'+d.s.length+' langkah</div>'+
+d.s.map(function(x){return '<div class="ck'+(x.done?" on":"")+'" onclick="stTg(\''+d.id+'\',\''+x.id+'\')"><i></i><span>'+esc(x.t)+'</span><button class="x" onclick="event.stopPropagation();stDel(\''+d.id+'\',\''+x.id+'\')">×</button></div>'}).join("")+
+'<div class="r" style="margin-top:8px"><input id="st'+d.id+'" placeholder="Tambah langkah kecil"><button class="g" onclick="stAdd(\''+d.id+'\')">+</button></div>'+
+'<div style="margin-top:10px"><button class="g" onclick="drOk(\''+d.id+'\')">'+(d.ok?"Batalkan tercapai":"Tandai tercapai")+'</button></div></div>'}).join(""):'<p class="sm" style="padding:0 6px">Belum ada impian. Tulis satu, pecah jadi langkah kecil, lalu jalani pelan-pelan sambil berdoa.</p>')}
+var TB=[["hari","☪\uFE0E","Hari Ini"],["keg","☑\uFE0E","Kegiatan"],["harap","✦","Harapan"],["imp","★\uFE0E","Impian"],["cur","✎\uFE0E","Catatan"],["prog","◔","Progres"]];
+function draw(){
+$("hd").textContent=hij(today())+" · "+gr(today());
+$("nv").innerHTML=TB.map(function(t){return '<button class="'+(t[0]==tab?"on":"")+'" onclick="go(\''+t[0]+'\')"><b>'+t[1]+'</b>'+t[2]+'</button>'}).join("");
+$("v").innerHTML=({hari:vHari,keg:vKeg,harap:vHarap,imp:vImp,cur:vCur,prog:vProg})[tab]();
+}
+draw();
+</script>
+</body>
+</html>
